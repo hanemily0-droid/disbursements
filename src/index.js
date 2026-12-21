@@ -142,5 +142,11 @@ app.post('/add', async (c) => {
 })
 
 // (11) the delete route goes here
+// DELETE
+app.post('/delete', async (c) => {
+  const body = await c.req.parseBody()
+  await sql`DELETE FROM disbursements WHERE disb_id = ${body.disb_id}`
+  return c.redirect('/')
+})
 
 export default app
